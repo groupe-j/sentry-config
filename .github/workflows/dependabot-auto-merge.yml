@@ -70,7 +70,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       github.actor == 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -190,7 +190,7 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       startsWith(github.event.workflow_run.head_branch, 'dependabot/')
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: write
@@ -392,7 +392,7 @@ jobs:
   catch-up:
     name: Catch-up on pre-existing Dependabot PRs
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
     # 🚨 L'attente d'une reponse de Dependabot est passee de 10 s a 60 s PAR PR
     # en conflit (6 x 10 s). Sur un stock de PR gelees, le pire cas se compte
     # desormais en dizaines de minutes, et le defaut GitHub est de 360 min : un

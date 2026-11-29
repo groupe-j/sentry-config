@@ -25,8 +25,12 @@ updates:
     registries:
       - npm-github
     schedule:
-      interval: "weekly"
-      day: "monday"
+      # Mensuel, pas hebdomadaire : dépôt peu actif (paquet, vitrine ou app en veille).
+      # Mesuré en novembre 2026 : ~75 % des minutes CI de Dependabot venaient du
+      # rafraîchissement, CHAQUE lundi, des PR de majeures que personne ne fusionne.
+      # Les mises à jour de SÉCURITÉ ne dépendent pas de cet intervalle : elles partent
+      # dès l'alerte. Cadence et chiffres : dev-conventions, github/dependabot.yml.
+      interval: "monthly"
       time: "06:00"
       timezone: "Europe/Paris"
     # Contrepartie OBLIGATOIRE de l'auto-merge minor/patch, installé par le même
